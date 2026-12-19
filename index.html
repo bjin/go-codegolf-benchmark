@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>go/codegolf benchmark</title>
 <meta name="description" content="go/codegolf benchmark: frontier models vs. Google's 2015 code golfers.">
-<meta name="data-url" content="data.json?v=ad3213f95421">
+<meta name="data-url" content="data.json?v=1f67fb80ddb5">
 <link rel="stylesheet" href="style.css?v=0d00154a341f">
 <noscript><style>.loading{display:none}</style></noscript>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
@@ -174,7 +174,7 @@ with other models as well.</p>
 <ul>
 <li>The oracle is <strong>unranked</strong>; it only supplies best-known sizes.</li>
 <li>When it beats every competitor in a cell, the Problems page shows its byte count as <strong>Known Best</strong>, but never its code.</li>
-<li>In 113 of the 256 cells, the oracle's solution is shorter than every competitor's. The oracle had
+<li>In 126 of the 256 cells, the oracle's solution is shorter than every competitor's. The oracle had
 much more time and information to work with.</li>
 </ul>
 <h2 id="about-scoring"><a href="#about/scoring">Scoring</a></h2>
@@ -310,18 +310,18 @@ both:</p>
 <tbody>
 <tr>
 <td><code>xhigh</code></td>
-<td>56.653%</td>
-<td>58.616%</td>
+<td>56.234%</td>
+<td>58.249%</td>
 </tr>
 <tr>
 <td><code>max</code></td>
-<td>61.668%</td>
-<td>63.948%</td>
+<td>61.244%</td>
+<td>63.561%</td>
 </tr>
 <tr>
 <td>Shorter of the two in each cell</td>
-<td>63.976%</td>
-<td>65.796%</td>
+<td>63.529%</td>
+<td>65.402%</td>
 </tr>
 </tbody>
 </table>
@@ -369,8 +369,8 @@ answers for a model to memorize; it has to work out a solution for itself.</p>
 <h2 id="why-getting-a-working-solution"><a href="#why/getting-a-working-solution">Getting a working solution</a></h2>
 <p>Frontier models don't have much trouble getting these problems right. Every model with a complete run has an accepted
 solution in <strong>all 256 cells</strong>. If I only counted passing solutions, they would all have the same result.</p>
-<p>But their scores range from <strong>47.859%</strong> to <strong>92.035%</strong> across all eight languages, and
-from <strong>52.877%</strong> to <strong>92.308%</strong> on JS/PY/C++ (JavaScript, Python and C++ alone).
+<p>But their scores range from <strong>47.541%</strong> to <strong>91.426%</strong> across all eight languages, and
+from <strong>52.568%</strong> to <strong>91.774%</strong> on JS/PY/C++ (JavaScript, Python and C++ alone).
 Once a solution works, there's still the question of how much shorter it could be. That's where the models start to
 differ.</p>
 <h2 id="why-scoring-by-byte-count"><a href="#why/scoring-by-byte-count">Scoring by byte count</a></h2>
@@ -605,8 +605,8 @@ to keep challenging afterwards. They put real time into finding shorter solution
 to me than beating a reference answer nobody tried very hard to golf.</p>
 <h2 id="why-what-the-results-show-so-far"><a href="#why/what-the-results-show-so-far">What the results show so far</a></h2>
 <p>GPT-6.2 Astra was the first frontier model to surpass the human records on <strong>JS/PY/C++</strong>, the combined score for
-JavaScript, Python and C++: <strong>92.222%</strong>, compared with <strong>87.490%</strong> for humans. GPT-6.3 Astra
-has since passed them too, with <strong>92.308%</strong>. So far they're the only two models above them. Neither lead
+JavaScript, Python and C++: <strong>91.680%</strong>, compared with <strong>86.983%</strong> for humans. GPT-6.3 Astra
+has since passed them too, with <strong>91.774%</strong>. So far they're the only two models above them. Neither lead
 rests on one strong language: each scores above the humans in each of the three.</p>
 <table>
 <thead>
@@ -621,30 +621,30 @@ rests on one strong language: each scores above the humans in each of the three.
 <tbody>
 <tr>
 <td>JavaScript</td>
-<td>80.980%</td>
-<td>90.555%</td>
-<td>88.843%</td>
+<td>80.424%</td>
+<td>89.907%</td>
+<td>88.235%</td>
 <td>1 of 32</td>
 </tr>
 <tr>
 <td>Python</td>
-<td>90.579%</td>
-<td>93.049%</td>
-<td>93.549%</td>
+<td>90.415%</td>
+<td>92.821%</td>
+<td>93.347%</td>
 <td>4 of 32</td>
 </tr>
 <tr>
 <td>C++</td>
-<td>90.912%</td>
-<td>93.063%</td>
-<td>94.532%</td>
+<td>90.111%</td>
+<td>92.311%</td>
+<td>93.742%</td>
 <td>5 of 32</td>
 </tr>
 <tr>
 <td><strong>JS/PY/C++</strong></td>
-<td><strong>87.490%</strong></td>
-<td><strong>92.222%</strong></td>
-<td><strong>92.308%</strong></td>
+<td><strong>86.983%</strong></td>
+<td><strong>91.680%</strong></td>
+<td><strong>91.774%</strong></td>
 <td><strong>10 of 96</strong></td>
 </tr>
 </tbody>
