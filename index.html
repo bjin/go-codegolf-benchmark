@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>go/codegolf benchmark</title>
 <meta name="description" content="go/codegolf benchmark: frontier models vs. Google's 2015 code golfers.">
-<meta name="data-url" content="data.json?v=befb70491b11">
+<meta name="data-url" content="data.json?v=7a906fd155c1">
 <link rel="stylesheet" href="style.css?v=0d00154a341f">
 <noscript><style>.loading{display:none}</style></noscript>
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
@@ -174,7 +174,7 @@ with other models as well.</p>
 <ul>
 <li>The oracle is <strong>unranked</strong>; it only supplies best-known sizes.</li>
 <li>When it beats every competitor in a cell, the Problems page shows its byte count as <strong>Known Best</strong>, but never its code.</li>
-<li>In 126 of the 256 cells, the oracle's solution is shorter than every competitor's. The oracle had
+<li>In 91 of the 256 cells, the oracle's solution is shorter than every competitor's. The oracle had
 much more time and information to work with.</li>
 </ul>
 <h2 id="about-scoring"><a href="#about/scoring">Scoring</a></h2>
@@ -310,18 +310,18 @@ both:</p>
 <tbody>
 <tr>
 <td><code>xhigh</code></td>
-<td>56.226%</td>
-<td>58.228%</td>
+<td>55.973%</td>
+<td>57.930%</td>
 </tr>
 <tr>
 <td><code>max</code></td>
-<td>61.236%</td>
-<td>63.540%</td>
+<td>60.963%</td>
+<td>63.222%</td>
 </tr>
 <tr>
 <td>Shorter of the two in each cell</td>
-<td>63.521%</td>
-<td>65.381%</td>
+<td>63.234%</td>
+<td>65.058%</td>
 </tr>
 </tbody>
 </table>
@@ -369,8 +369,8 @@ answers for a model to memorize; it has to work out a solution for itself.</p>
 <h2 id="why-getting-a-working-solution"><a href="#why/getting-a-working-solution">Getting a working solution</a></h2>
 <p>Frontier models don't have much trouble getting these problems right. Every model with a complete run has an accepted
 solution in <strong>all 256 cells</strong>. If I only counted passing solutions, they would all have the same result.</p>
-<p>But their scores range from <strong>47.533%</strong> to <strong>91.412%</strong> across all eight languages, and
-from <strong>52.546%</strong> to <strong>91.737%</strong> on JS/PY/C++ (JavaScript, Python and C++ alone).
+<p>But their scores range from <strong>47.345%</strong> to <strong>94.769%</strong> across all eight languages, and
+from <strong>52.309%</strong> to <strong>94.904%</strong> on JS/PY/C++ (JavaScript, Python and C++ alone).
 Once a solution works, there's still the question of how much shorter it could be. That's where the models start to
 differ.</p>
 <h2 id="why-scoring-by-byte-count"><a href="#why/scoring-by-byte-count">Scoring by byte count</a></h2>
@@ -380,7 +380,7 @@ judge deciding whether it's good code, and no points for style.</li>
 <li><strong>Fine-grained.</strong> Saving one byte always helps. The squared score makes the difference between a close solution and
 an even closer one matter.</li>
 <li><strong>Open-ended.</strong> We don't know the shortest possible answers. &quot;Best known&quot; just means nobody has found anything shorter
-yet. Models have already beaten the 2015 human record in <strong>97</strong> cells. Getting every problem
+yet. Models have already beaten the 2015 human record in <strong>104</strong> cells. Getting every problem
 right doesn't end the competition, and a new record gives everyone else something to aim for.</li>
 </ul>
 <h2 id="why-less-boilerplate-to-golf"><a href="#why/less-boilerplate-to-golf">Less boilerplate to golf</a></h2>
@@ -438,8 +438,9 @@ comparison choose the row:</p>
 <p>You always stand on a free cell, so the row you're in starts with 0, and <code>min</code> picks it. If the other row's cell is
 free too, you could switch rows at no cost, and <code>min</code> picks whichever row's next cell is free. If even that cell is
 blocked, <code>min(s)&gt;='01'</code> adds 1 for clearing it. Then both rows lose their first column, and the cell you step onto
-becomes <code>0</code>. That's 63 bytes. Claude Fable 5.2 and Gemini 4 Neon found the same idea, and the column-by-column
-solutions take 78 bytes or more.</p>
+becomes <code>0</code>. That's 63 bytes. Claude Fable 5.2, Gemini 4 Neon and GPT-6.3 Astra found the same idea, and Claude
+Opus 5.6 does it in 61 by leaving the two rows in their places instead of sorting them with <code>min</code> and <code>max</code>. The
+column-by-column solutions take 78 bytes or more.</p>
 </li>
 <li>
 <p><strong>The quaternion group in one number.</strong> <a href="#problems/09/scoreboard">Quaternions</a> asks for the product of a string of
@@ -447,14 +448,15 @@ solutions take 78 bytes or more.</p>
 product, and only its sign needs a lookup table. Many models drop the table: they number all eight results, ±1,
 ±i, ±j and ±k, from 0 to 7, and multiply with x ∘ y = x + 3ˣ·y (mod 8). Bit 2 holds the sign. 3ˣ mod 8 is 1 when
 x is even and 3 when x is odd, and that twist is what makes i × j = −(j × i).
-<a href="#problems/09/scoreboard/gpt-6.2-sol-max-py">GPT-6.2 Sol's Python</a> does it in 67 bytes; the next shortest Python
-takes 74:</p>
+<a href="#problems/09/scoreboard/gpt-6.2-sol-max-py">GPT-6.2 Sol's Python</a> does it in 67 bytes:</p>
 <pre><code class="language-python">g=lambda a:'----1kji'[reduce(lambda n,c:n-ord(c)%25*3**n&amp;7,a,4)::4]
 </code></pre>
 <p><code>ord(c)%25</code> turns 1, i, j and k into 24, 5, 6 and 7. The code subtracts these steps, so modulo 8 the letters get
 the numbers 0, 3, 2 and 1, their positions in <code>1kji</code>. Starting at 4 instead of 0 multiplies the whole product by
 −1, which suits the output: <code>'----1kji'[n::4]</code> takes every fourth character from position n, giving one character
-for n from 4 to 7 and two, a minus sign first, for n from 0 to 3.</p>
+for n from 4 to 7 and two, a minus sign first, for n from 0 to 3. GPT-6.3 Astra's Python is the same apart from a
+variable name. Claude Opus 5.6 starts at 0 and steps backwards through the string, <code>&quot;1kji----&quot;[n::-4]</code>, in 68 bytes;
+the other Python solutions take 74 or more.</p>
 </li>
 <li>
 <p><strong>Three exponents from one counter.</strong> <a href="#problems/08/scoreboard">(−5)-Smooth Numbers</a> asks for the first n positive
@@ -466,8 +468,8 @@ gets them all from powers of 4:</p>
 <p>Modulo 2⁹⁹⁹−5, each factor 2⁹⁹⁹ in 4ⁱ = 2²ⁱ turns into a 5. Modulo 2⁴⁹−3, each 2⁴⁹ turns into a 3. So, writing
 2i = 999z + 49y + x, 4ⁱ becomes 5ᶻ3ʸ2ˣ. Since 2i is even and 999 and 49 are odd, x+y+z is even too: the sign
 condition comes for free. When a product doesn't fit below a modulus, the reduction scrambles it, but every
-scrambled value is above 7 × 10¹⁰, and the largest number the problem needs is 10⁹. That's 68 bytes; the other
-Python solutions take 70 or more.</p>
+scrambled value is above 7 × 10¹⁰, and the largest number the problem needs is 10⁹. That's 68 bytes. GPT-6.3 Astra
+uses the same trick with 2⁷⁴¹−3 and 2⁵⁷−5, also in 68; the other Python solutions take 70 or more.</p>
 </li>
 <li>
 <p><strong>Counting each neighbour twice.</strong> <a href="#problems/04/scoreboard">Game of Life</a> asks for the next generation of a board.
@@ -485,8 +487,8 @@ itself on them and reads the digits back out of the resulting list's text with <
 columns, it counts. The test <code>a&lt;p</code> tells the two cases apart: Python 2 compares a list of strings with <code>['zzz…']</code>
 string by string, but ranks any tuple above any string. The z's also pad the edges, since they aren't 1s. <code>zip</code>
 stops at its shortest string, though, so a top or bottom row more than 99 cells wide would come out cut short; the
-test boards are at most 66 wide. That's 103 bytes; GPT-6.2 Sol uses the same count in 108, and the other Python
-solutions take 121 or more.</p>
+test boards are at most 66 wide. That's 103 bytes. GPT-6.2 Sol uses the same count in 108, and so does Claude Opus
+5.6 in 110, adding up whole rows as hexadecimal numbers; the other Python solutions take 121 or more.</p>
 </li>
 <li>
 <p><strong>Raising the bar instead of counting letters.</strong> <a href="#problems/29/scoreboard">Cracking Caesar</a> asks you to decrypt a
@@ -605,53 +607,53 @@ to keep challenging afterwards. They put real time into finding shorter solution
 to me than beating a reference answer nobody tried very hard to golf.</p>
 <h2 id="why-what-the-results-show-so-far"><a href="#why/what-the-results-show-so-far">What the results show so far</a></h2>
 <p>GPT-6.2 Astra was the first frontier model to surpass the human records on <strong>JS/PY/C++</strong>, the combined score for
-JavaScript, Python and C++: <strong>91.642%</strong>, compared with <strong>86.946%</strong> for humans. GPT-6.3 Astra
-has since passed them too, with <strong>91.737%</strong>. So far they're the only two models above them. Neither lead
-rests on one strong language: each scores above the humans in each of the three.</p>
+JavaScript, Python and C++: <strong>91.145%</strong>, compared with <strong>86.484%</strong> for humans. The current
+leading model is Claude Opus 5.6, with <strong>94.904%</strong>. Neither model's lead over the humans rests on one strong
+language: each scores above them in each of the three.</p>
 <table>
 <thead>
 <tr>
 <th>Language</th>
 <th>Humans</th>
 <th>GPT-6.2 Astra</th>
-<th>GPT-6.3 Astra</th>
+<th>Claude Opus 5.6</th>
 <th>Cells humans still hold</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>JavaScript</td>
-<td>80.424%</td>
-<td>89.907%</td>
-<td>88.235%</td>
+<td>79.687%</td>
+<td>88.995%</td>
+<td>93.570%</td>
 <td>1 of 32</td>
 </tr>
 <tr>
 <td>Python</td>
-<td>90.301%</td>
-<td>92.707%</td>
-<td>93.235%</td>
-<td>4 of 32</td>
+<td>90.112%</td>
+<td>92.580%</td>
+<td>95.954%</td>
+<td>3 of 32</td>
 </tr>
 <tr>
 <td>C++</td>
-<td>90.111%</td>
-<td>92.311%</td>
-<td>93.742%</td>
-<td>5 of 32</td>
+<td>89.653%</td>
+<td>91.859%</td>
+<td>95.188%</td>
+<td>2 of 32</td>
 </tr>
 <tr>
 <td><strong>JS/PY/C++</strong></td>
-<td><strong>86.946%</strong></td>
-<td><strong>91.642%</strong></td>
-<td><strong>91.737%</strong></td>
-<td><strong>10 of 96</strong></td>
+<td><strong>86.484%</strong></td>
+<td><strong>91.145%</strong></td>
+<td><strong>94.904%</strong></td>
+<td><strong>6 of 96</strong></td>
 </tr>
 </tbody>
 </table>
 <p>These human records combine the best submissions from the original contest and later challenges, not one person's
-30-minute run. Models have beaten them in <strong>66</strong> of the 96 cells, but in
-<strong>10</strong> the human solution is still shorter than every model's: those are the cells humans still
+30-minute run. Models have beaten them in <strong>73</strong> of the 96 cells, but in
+<strong>6</strong> the human solution is still shorter than every model's: those are the cells humans still
 hold. Both counts exclude the unranked oracle.</p>
 
 </section>
